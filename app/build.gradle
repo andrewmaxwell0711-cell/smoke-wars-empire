@@ -1,4 +1,47 @@
 plugins { id 'com.android.application' }
-android { namespace 'com.smokewars.empire'; compileSdk 35
- defaultConfig { applicationId 'com.smokewars.empire'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0' }
+
+// Release signing is read from environment variables (CI secrets) so no key material is committed.
+// SW_KEYSTORE_FILE, SW_KEYSTORE_PASSWORD, SW_KEY_ALIAS, SW_KEY_PASSWORD
+def ksFile = System.getenv('SW_KEYSTORE_FILE')
+def hasReleaseKey = ksFile != null && new File(ksFile).exists()
+
+android {
+    namespace 'com.smokewars.empire'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.smokewars.empire'
+        minSdk 23
+        targetSdk 35
+        versionCode 3
+        versionName '3.0.0'
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(ksFile)
+                storePassword System.getenv('SW_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('SW_KEY_ALIAS')
+                keyPassword System.getenv('SW_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseKey) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Raster art is already WebP; don't waste time recompressing.
+    androidResources { noCompress 'webp' }
 }

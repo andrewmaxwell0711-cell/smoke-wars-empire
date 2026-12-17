@@ -5,6 +5,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install web tooling
+        run: npm ci
+      - name: Gameplay, save-state and economy tests
+        run: npm test
+      - name: Build web bundle and verify committed assets are current
+        run: |
+          npm run build
+          git diff --exit-code -- app/src/main/assets web/src/generated
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -15,11 +29,34 @@ jobs:
           test -x "$SDKMANAGER"
           "$SDKMANAGER" --install 'platforms;android-35' 'build-tools;35.0.0'
 
+      - name: Decode release keystore (only when secrets are configured)
+        env:
+          SW_KEYSTORE_BASE64: ${{ secrets.SW_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$SW_KEYSTORE_BASE64" ]; then
+            echo "$SW_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "SW_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "No release keystore secret: release outputs will be unsigned."
+          fi
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle assembleDebug
+      - name: Compile debug APK, release APK and Android App Bundle
+        env:
+          SW_KEYSTORE_PASSWORD: ${{ secrets.SW_KEYSTORE_PASSWORD }}
+          SW_KEY_ALIAS: ${{ secrets.SW_KEY_ALIAS }}
+          SW_KEY_PASSWORD: ${{ secrets.SW_KEY_PASSWORD }}
+        run: gradle assembleDebug assembleRelease bundleRelease
+
       - uses: actions/upload-artifact@v4
         with:
           name: Smoke-Wars-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Smoke-Wars-Release
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab

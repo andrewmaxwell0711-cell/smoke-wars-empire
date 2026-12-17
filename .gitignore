@@ -1,0 +1,8 @@
+node_modules/
+app/build/
+build/
+.gradle/
+local.properties
+*.keystore
+*.jks
+/test-results/
