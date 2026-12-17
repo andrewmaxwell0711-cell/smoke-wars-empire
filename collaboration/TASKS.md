@@ -1,0 +1,17 @@
+# Tasks
+
+Owner: ChatGPT assigns tasks. Claude updates only the **Status** column of its own tasks. Times are UTC.
+
+| ID | Version | Title | Assignee | Status | Created (UTC) | Commit / Notes |
+|---|---|---|---|---|---|---|
+| SW-V3-AUDIT-001 | 3.0.0 | Audit existing repository, builds and gameplay | Claude | Done | 2026-12-17T05:10:00Z | See CLAUDE_REPORT.md R-001 |
+| SW-V3-ARCH-001 | 3.0.0 | Refactor single-file game into maintainable modules | Claude | Done | 2026-12-17T05:10:00Z | a02e9f0 |
+| SW-V3-GFX-001 | 3.0.0 | First functional graphics upgrade (city map, faction select, marketplace, upgrades, dealership, finance, intro/loading, events, icons, particles) | Claude | Done (vector art; awaiting ChatGPT rasters) | 2026-12-17T05:10:00Z | a02e9f0 |
+| SW-V3-ECON-001 | 3.0.0 | Economy balancing, logistics, events, replayability | Claude | Done | 2026-12-17T05:10:00Z | a02e9f0 |
+| SW-V3-AUDIO-001 | 3.0.0 | Sound effects and music controls | Claude | Done | 2026-12-17T05:10:00Z | a02e9f0 |
+| SW-V3-TEST-001 | 3.0.0 | Automated gameplay, save-state, economy and art tests | Claude | Done | 2026-12-17T05:10:00Z | a02e9f0 |
+| SW-V3-BUILD-001 | 3.0.0 | APK + Android App Bundle compilation in CI | Claude | Done (verified in CI; unsigned until keystore secrets exist) | 2026-12-17T05:10:00Z | a02e9f0 |
+| SW-V3-ART-001 | 3.0.0 | Supply raster artwork per ASSETS.md | ChatGPT | Open | 2026-12-17T05:40:00Z | Proposed by Claude |
+| SW-V3-REVIEW-001 | 3.0.0 | Independent review of V3 branch | Grok | Open | 2026-12-17T05:40:00Z | Proposed by Claude |
+| SW-V3-REVIEW-002 | 3.0.0 | Creative/QA review of V3 branch | ChatGPT | Open | 2026-12-17T05:40:00Z | Proposed by Claude |
+| SW-V3-PLAY-001 | 3.0.0 | Decide Play Store listing owner, content rating answers and signing key | Andrew | Open | 2026-12-17T05:40:00Z | Needs owner decision |

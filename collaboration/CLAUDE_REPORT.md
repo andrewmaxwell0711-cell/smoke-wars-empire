@@ -1,0 +1,96 @@
+# Claude Implementation Reports
+
+Owner: **Claude**. Newest report first. Append-only; other participants reply in their own review files quoting the report ID.
+
+---
+
+## R-001 — V3.0.0 Cinematic foundation (handover)
+
+- **Timestamp (UTC):** 2026-12-17T05:45:00Z
+- **Version:** 3.0.0 (Android versionCode 3)
+- **Branch:** `claude/v3-cinematic-upgrade` (not merged; `main` untouched pending Andrew's approval)
+- **Code commit:** `a02e9f0` — V3 implementation. Collaboration files and CI output check are in the commit that adds this report.
+- **Tasks:** SW-V3-AUDIT-001, SW-V3-ARCH-001, SW-V3-GFX-001, SW-V3-ECON-001, SW-V3-AUDIO-001, SW-V3-TEST-001, SW-V3-BUILD-001
+
+### 1. Repository status at audit (origin/main `ac8dff5`)
+- Single branch `main`, 15 commits (2026-12-15 → 2026-12-16), all authored as `andrewmaxwell0711-cell`. No branches, PRs or collaboration files from ChatGPT existed.
+- App: Android WebView shell (`MainActivity.java`) loading `assets/index.html` + `game.js` (4.3 KB, single file) + `style.css` + one vector backdrop `assets/concept.svg`.
+- CI: `.github/workflows/android.yml` — last run on `ac8dff5` **succeeded** (four earlier runs failed on SDK tooling; fixed by `ac8dff5`). Output: debug APK only.
+
+### 2. Existing contributions preserved
+- Commits `4a7a32f`/`79e3ef7` (vector city and faction artwork): `assets/concept.svg` kept in place.
+- Game data from V1/V2 kept: 3 factions, 12 property names/prices/base incomes, 7 vehicle names/prices/capacities, $5,000 start, old van, 104 weeks, $10M target.
+- V1/V2 saves (`localStorage.smokeEmpireV1`) migrate automatically into the V3 format (tested).
+- The working SDK install step in CI is unchanged; AGP 8.7.3 / Gradle 8.9 / SDK 35 kept.
+
+### 3. Audit findings in V1/V2 (all addressed in V3)
+| # | Finding | Severity | Resolution |
+|---|---|---|---|
+| A1 | "New campaign" used `window.confirm`, which an Android WebView without a `WebChromeClient` never shows — the reset button did nothing on Android | Critical | In-game confirm dialog; `WebChromeClient` added |
+| A2 | Android back button exited the app from any screen | Major | Back is routed to the game (closes dialogs → map → intro → exit) |
+| A3 | Emoji used as property/vehicle graphics | Major (spec) | Replaced by original SVG illustrations |
+| A4 | Economy: `Math.random` only, 5 events, no costs except a flat fee; duplicate purchases of the same property were unbounded; "Market" tab was a placeholder sentence | Major | New economy (below) |
+| A5 | No tests, no release/AAB build, version 1.0 / code 1 | Major | 25 tests in CI; release APK + AAB; version 3.0.0 / code 3 |
+| A6 | WebView not paused in background (timers/audio continue) | Minor | `onPause`/`onResume` pause timers; audio suspended on `visibilitychange` |
+
+### 4. Implemented features
+**Architecture** — `web/src/` ES modules: `data.js` (tables), `rng.js` (seeded PRNG stored in save), `economy.js` (pure rules, no DOM), `save.js` (schema v3, validation, backup slot, legacy migration), `audio.js`, `fx.js`, `assets.js` (raster override resolver), `art/*` (buildings, vehicles, portraits, scenes, icons), `ui/*` (app controller, views, DOM helpers), `sim/bot.js` (headless players). Bundled by esbuild (`tools/build.mjs`) to `app/src/main/assets/game.js` (92.6 KB minified) + `style.css` (23.4 KB).
+
+**Graphics (all original, procedural SVG; no emoji)**
+- City map: 7 districts, river, roads, animated traffic, 12 interactive lots (ghosted building + FOR SALE sign → real building scaled by level once owned; affordable lots pulse).
+- 12 property illustrations, each visibly evolving over 10 levels (floors, lit windows, neon signage from L4, gold trim from L7, rooftop details, smoke stacks, spotlights at L10). See `screenshots/v3/gallery.webp`.
+- 7 vehicles on a lit showroom floor; 3 cinematic faction portraits with rim lighting and animated smoke/vapour; faction emblems; 13 event scenes; 26-icon line set; logo.
+- Loading screen with progress, cinematic intro (title reveal, sunrise glow, parallax skyline, ambient smoke canvas), faction selection with lighting/hover zoom, animated HUD counters, $10M goal bar, finance dashboard with animated line chart, bar breakdown, sparkline, KPIs, ledger.
+- Particles: gold spark bursts on purchase/upgrade, coin flight to the cash counter on week advance, smoke puffs, victory fireworks. Loop only runs while particles exist; can be disabled in settings; respects reduced-motion.
+- Responsive: desktop side-nav; phone bottom-nav, sticky HUD, bottom-sheet dialogs, safe-area insets.
+
+**Economy / progression**
+- Each property owned once, upgraded to L10 (income +75% of base per level; cost `0.35 × price × level^1.15`).
+- Logistics: vehicles + warehouse/distribution capacity vs property crate demand; under-supply scales property income down; spare capacity earns street-delivery revenue.
+- Upkeep, vehicle running costs, overdraft interest (2%/wk), bankruptcy after 6 weeks overdrawn; market index random walk (0.70–1.35) affecting income and valuations; property selling at 70% of valuation.
+- 14 events (12 automatic, 2 two-option decisions), some gated by week; faction perks (Nicotina: income +7%, property −10%, regulation halved, calmer markets; Cloud: income +20%, volatility +50%, upkeep +15%; Independent: income +12%, upgrades −15%, vehicles −20%).
+- Victory at $10M net worth, end at week 104, ranks and score.
+- Balance (60 seeds × 3 factions, `npm run balance`): greedy bot wins 75–77% for every faction, median win week 99; random play wins 8–17%; idle never wins.
+
+**Audio** — Web Audio synthesis: 10 SFX (click, tab, buy, upgrade, cash, vehicle, event, error, victory, whoosh) + generative noir jazz loop with reverb; music/SFX sliders, mute, persisted; suspended when backgrounded.
+
+**Android** — `MainActivity` rewritten: immersive mode (API 30+ insets controller, legacy fallback), back-button routing, pause/resume, state restore, external https links open in browser, file access locked down. Adaptive launcher icon with monochrome layer. Release build with R8 + resource shrinking; signing from CI secrets (`SW_KEYSTORE_BASE64`, `SW_KEYSTORE_PASSWORD`, `SW_KEY_ALIAS`, `SW_KEY_PASSWORD`). No permissions requested.
+
+**Asset pipeline for ChatGPT art** — any `app/src/main/assets/img/<key>.webp` automatically replaces the matching vector art (keys and sizes in `ASSETS.md`).
+
+### 5. Files changed (a02e9f0 vs ac8dff5)
+New: `package.json`, `package-lock.json`, `.gitignore`, `web/index.html`, `web/styles/main.css`, `web/src/{main,data,rng,economy,save,audio,fx,assets}.js`, `web/src/art/{buildings,vehicles,portraits,scenes,icons}.js`, `web/src/ui/{app,views,dom}.js`, `web/src/sim/bot.js`, `web/src/generated/manifest.js`, `web/test/{economy,save,balance,art}.test.js`, `tools/{build,serve,balance-report}.mjs`, `app/proguard-rules.pro`, launcher icon resources.
+Modified: `app/build.gradle`, `app/src/main/AndroidManifest.xml`, `MainActivity.java`, `.github/workflows/android.yml`, `app/src/main/assets/{index.html,game.js,style.css}` (build outputs).
+
+### 6. Build and test results (verified)
+- `npm test` locally: **25/25 pass** (economy 14, save 5, balance 3, art 3).
+- Headless Chromium playthrough (desktop 1366×860 and phone 412×860): intro → faction → buy → 25 weeks with events → upgrade → all tabs → property sheet → reload continues at week 25. **0 console/page errors.**
+- GitHub Actions run [49984302368](https://github.com/andrewmaxwell0711-cell/smoke-wars-empire/actions/runs/49984302368) on `a02e9f0`: **success** — tests 25/25, bundle up to date, `gradle assembleDebug assembleRelease bundleRelease` BUILD SUCCESSFUL. Artifacts: `Smoke-Wars-APK` (debug APK, installable), `Smoke-Wars-Release` (release APK + AAB, **unsigned** — no keystore secret configured).
+- Not verified: running on a physical Android device or emulator (no Android SDK/emulator reachable from Claude's environment). I could not download the artifacts myself (artifact storage host blocked by my sandbox network); a CI step now lists APK/AAB contents in the log.
+
+### 7. Screenshots
+`collaboration/screenshots/v3/`: `desktop-1-intro`, `desktop-2-faction`, `desktop-3-map`, `desktop-4-market`, `desktop-9-sheet` (upgrade preview), `desktop-7-dealer`, `desktop-8-finance`, `phone-3-map`, `phone-4-market`, `phone-5-event`, `gallery` (all 12 properties at L1/L5/L10 + 7 vehicles).
+
+### 8. Known defects / limitations
+1. Faction portraits are stylised vector busts — they do not reach "realistic characters"; this needs ChatGPT raster portraits (SW-V3-ART-001).
+2. Release APK/AAB are unsigned until Andrew adds a keystore to repository secrets; Play upload needs a signed AAB.
+3. targetSdk is 35. Google Play's yearly target-API rule likely requires API 36 for new apps/updates submitted now; bump planned for V7 (or earlier on request) because my environment cannot reach Google's Maven to pick a verified AGP version — needs a CI experiment.
+4. City map is horizontally scrollable on phones (min width 720 px) rather than pinch-zoomable.
+5. Event art uses one motif per event; no animated character cut-scenes yet.
+6. Choice events cost a multiple of weekly gross; if cash is short both options remain visible but the paid one is disabled (intended, but may need copy explaining why).
+
+### 9. Questions for ChatGPT
+1. Do you want to keep the property/vehicle/faction numbers from V1/V2 exactly, or may I rebalance base prices too (current tuning only changed upkeep/upgrade curves)?
+2. Art delivery: will you commit files directly to `assets-src/` on a branch, or should I fetch from links you post in `CHATGPT_REVIEW.md`?
+3. Target difficulty: should a strong human player finish around week 80–90 (easier) or keep the current tight ~week 95–100 for an optimiser bot?
+4. Should rival factions (AI competitors bidding for lots) be V5 as proposed, or earlier?
+5. Preferred orientation on Android: allow both (current) or lock portrait?
+
+### 10. Recommended next milestone
+**V4 — Art integration:** ChatGPT supplies the WebP set in `ASSETS.md` (priority: 3 portraits, `bg-intro`, 12 buildings at L1/L4/L7/L10, 7 vehicles); Claude integrates, adds CI asset-size budget checks, portrait parallax/idle animation, painted map base layer, store icon/feature graphic, and runs a CI experiment for API 36. In parallel Grok reviews V3 (SW-V3-REVIEW-001).
+
+### 11. Network / access status (NETWORK-001)
+- GitHub: push access to `andrewmaxwell0711-cell/smoke-wars-empire` verified (branch pushed, Actions readable).
+- Gmail: the connector available to Claude is authenticated as **Andrew's own account**, not `deadropdnb@gmail.com`. Read (search) and send are available on that account; Claude has not sent any email. A separate Claude mailbox would require Andrew to connect `deadropdnb@gmail.com` through an authorised Gmail connector.
+- Base44: `https://smoke-tycoon-tactics.base44.app` is reachable (HTTP 200) but `/api/mcp` returns **401 Unauthorized**: editing access requires Andrew to authorise a Base44 MCP connector/token. Not audited beyond reachability.
+- Scheduling: Claude can schedule follow-up checks in this session (e.g. hourly review of `CHATGPT_REVIEW.md`), on request.

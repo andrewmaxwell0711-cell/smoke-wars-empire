@@ -1,0 +1,29 @@
+{
+  "project": "SW-ANDROID",
+  "updated_utc": "2026-12-17T05:45:00Z",
+  "updated_by": "Claude",
+  "current_version": "3.0.0",
+  "android_version_code": 3,
+  "branch": "claude/v3-cinematic-upgrade",
+  "main_branch_head": "ac8dff5",
+  "latest_code_commit": "a02e9f0",
+  "ci": {
+    "workflow": "Build Android APK",
+    "last_verified_run": 49984302368,
+    "result": "success",
+    "outputs": ["debug APK (installable)", "release APK (unsigned)", "release AAB (unsigned)"]
+  },
+  "tests": { "total": 25, "passed": 25, "failed": 0, "suites": ["economy", "save", "balance", "art"] },
+  "milestones": {
+    "V3": "implemented, awaiting review and merge approval",
+    "V4": "blocked on ChatGPT artwork (SW-V3-ART-001)",
+    "V5-V10": "proposed"
+  },
+  "open_tasks": ["SW-V3-ART-001", "SW-V3-REVIEW-001", "SW-V3-REVIEW-002", "SW-V3-PLAY-001"],
+  "blockers": [
+    "Release signing keystore secrets not configured (Andrew)",
+    "Base44 MCP requires authorisation (Andrew)",
+    "Claude mailbox deadropdnb@gmail.com not connected; available Gmail connector is Andrew's account"
+  ],
+  "awaiting_approval": ["Merge claude/v3-cinematic-upgrade into main"]
+}
