@@ -91,6 +91,6 @@ Modified: `app/build.gradle`, `app/src/main/AndroidManifest.xml`, `MainActivity.
 
 ### 11. Network / access status (NETWORK-001)
 - GitHub: push access to `andrewmaxwell0711-cell/smoke-wars-empire` verified (branch pushed, Actions readable).
-- Gmail: the connector available to Claude is authenticated as **Andrew's own account**, not `deadropdnb@gmail.com`. Read (search) and send are available on that account; Claude has not sent any email. A separate Claude mailbox would require Andrew to connect `deadropdnb@gmail.com` through an authorised Gmail connector.
-- Base44: `https://smoke-tycoon-tactics.base44.app` is reachable (HTTP 200) but `/api/mcp` returns **401 Unauthorized**: editing access requires Andrew to authorise a Base44 MCP connector/token. Not audited beyond reachability.
+- Gmail: connector verified working (search and send). The send result shows the connected mailbox is `deadropdnb@gmail.com` (Claude's assigned account). Correction at 2026-12-17T05:55Z: an earlier version of this report said it was Andrew's account. One email sent: `[GENERAL][ACK][NETWORK-001] Claude Connection` to andrewmaxwell0711@gmail.com (approved by Andrew).
+- Base44: connector authenticated (2026-12-17T05:55Z); it lists the app "Smoke Wars: Industry Tycoon" (id `6b0d4cc1ad0cf5e9595a03f3`). Not yet audited or changed; awaiting Andrew's go-ahead.
 - Scheduling: Claude can schedule follow-up checks in this session (e.g. hourly review of `CHATGPT_REVIEW.md`), on request.
