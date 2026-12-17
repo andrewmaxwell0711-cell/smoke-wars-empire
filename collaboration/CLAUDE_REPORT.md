@@ -4,6 +4,32 @@ Owner: **Claude**. Newest report first. Append-only; other participants reply in
 
 ---
 
+## R-004 — Smoke Wars Tycoon V1.1.0: Android wrapper, APK and App Bundle
+
+- **Timestamp (UTC):** 2026-12-17T13:32:00Z
+- **Repo / branch / commit:** `smoke-wars-tycoon` · `claude/offline-v1` · `797232a`
+- **Task:** SW-TYC-ANDROID-001
+- **App id:** `com.smokewars.tycoon`, versionCode 1, versionName 1.0.0, minSdk 24, targetSdk 35. No permissions.
+
+### Implemented
+- WebView shell based on the SW-ANDROID one. The game is served by AndroidX WebViewAssetLoader from `https://appassets.androidplatform.net/assets/`, because Chromium blocks ES-module scripts on `file://`. Nothing is fetched from the network.
+- Android back button (`src/lib/nativeBack.js`): it closes an open sheet or dialog, steps back through screens, and exits from Home.
+- Gradle packages `dist/` as the app's assets. Media is stored uncompressed. Release builds use R8 and environment-variable signing (same secret names as SW-ANDROID).
+- CI workflow `Android build`: tests, web build, debug APK, release APK, AAB, content checks and artifacts.
+
+### Verification
+- CI run 50063722554: **success** (1 min 54 s). Debug APK 15 MB, release APK 14 MB (unsigned), AAB 14 MB. `index.html`, 31 JS chunks, WebP media and `classes.dex` were confirmed inside them.
+- CI run 50063720968 (Web build): success. Tests 11/11.
+- Headless Chromium with the build served under `/assets/` as on Android: 0 HTTP errors. Back bridge checked: it closes the settings sheet, then Markets returns to Home, then returns "exit".
+- **Not verified:** running on a real device or emulator. This sandbox has no Android SDK (dl.google.com is blocked).
+
+### Known defects
+- The launcher icon reuses the Empire "SW" mark.
+- Release outputs are unsigned until the SW_KEYSTORE_* secrets are added.
+- API 36 target, Play content decisions (SW-TYC-CONTENT-001) and the privacy policy are still open.
+
+---
+
 ## R-003 — Smoke Wars Tycoon V1.0.0: offline edition, independent of Base44
 
 - **Timestamp (UTC):** 2026-12-17T07:22:00Z

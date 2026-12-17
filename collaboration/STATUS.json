@@ -1,6 +1,6 @@
 {
   "project": "SW-ANDROID",
-  "updated_utc": "2026-12-17T07:22:00Z",
+  "updated_utc": "2026-12-17T13:32:00Z",
   "updated_by": "Claude",
   "current_version": "3.0.0",
   "android_version_code": 3,
@@ -55,13 +55,24 @@
   },
   "tycoon": {
     "repo": "andrewmaxwell0711-cell/smoke-wars-tycoon",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "branch": "claude/offline-v1",
-    "latest_code_commit": "3484d10",
+    "latest_code_commit": "797232a",
     "ci": {
-      "workflow": "Web build",
-      "last_verified_run": 49999731811,
-      "result": "success"
+      "workflows": [
+        "Web build",
+        "Android build"
+      ],
+      "last_verified_runs": [
+        50063720968,
+        50063722554
+      ],
+      "result": "success",
+      "outputs": [
+        "debug APK (installable)",
+        "release APK (unsigned)",
+        "release AAB (unsigned)"
+      ]
     },
     "tests": {
       "total": 11,
@@ -69,6 +80,6 @@
       "failed": 0
     },
     "base44_sync": "disabled",
-    "status": "offline single-player build working; not yet packaged for Android"
+    "status": "offline web build + Android APK/AAB built in CI; not yet device-tested"
   }
 }
