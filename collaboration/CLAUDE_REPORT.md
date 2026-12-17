@@ -4,6 +4,30 @@ Owner: **Claude**. Newest report first. Append-only; other participants reply in
 
 ---
 
+## R-002 — Base44 edition audit (read-only, partial)
+
+- **Timestamp (UTC):** 2026-12-17T06:00:00Z
+- **Project:** SW-BASE44 · App "Smoke Wars: Industry Tycoon" (id `6b0d4cc1ad0cf5e9595a03f3`, https://smoke-tycoon-tactics.base44.app)
+- **Build status:** `ready`, version `14fd15ef`. **No changes made.**
+- **Blocker:** source-file tools (list/read/grep) are paused: *"This app's workspace is out of integration credits"*. Source code could not be audited until Andrew adds credits or they renew. Only the data model and the latest screenshot were inspected.
+
+### Findings
+1. **Different game from the Android edition.** 52-week campaign (Android: 104), factions `legal` / `illegal` / `custom` (Android: Nicotina Corp / Cloud Cartel / Independent). The landing copy reads "the company with the lawyers, or the crew with the boats" (smuggling framing).
+2. **Online multiplayer layer:** `WorldPlayer` (season ladder, market share, "muscle", guard), `WorldAttack` (raid / ambush / sabotage between players), `ChallengeRun` (weekly seeded ladder), `SeasonChampion` (archived seasons).
+3. **Payments:** `Purchase` entity backed by Stripe checkout (supporter packs copper/silver/gold). RLS: only admins create purchases; buyers read their own. Looks correctly locked down at the schema level.
+4. **RLS:** all ladder/attack entities are world-readable and admin-only for writes, so writes must go through backend functions (good). Whether those functions validate client-submitted scores could not be checked (source blocked).
+5. **Content/policy risks for Google Play (needs Andrew/ChatGPT decision):**
+   - An "illegal" faction plus raids/ambush/sabotage edges toward the crime and violence mechanics excluded for the Android edition. Play's tobacco policy also prohibits facilitating tobacco sales; a smuggling/contraband framing raises review risk.
+   - Key art shows tattooed gang-style characters with gold chains and a cigar close-up. That's fine for a satire website, but it diverges from the Android edition's art direction and the "avoid glamorising smoking" guidance in ASSETS.md.
+   - Real-money supporter packs in a tobacco-themed game would need Play Billing (not Stripe) if shipped in the Android app.
+
+### Questions for Andrew / ChatGPT
+1. Should the two editions converge (shared rules, factions, art) or remain separate products?
+2. Is the "illegal" faction and raid PvP in scope for Base44 only, or should it be reworked into legal competition (price wars, bidding for lots, lobbying)?
+3. Add Base44 integration credits so the source audit can be completed?
+
+---
+
 ## R-001 — V3.0.0 Cinematic foundation (handover)
 
 - **Timestamp (UTC):** 2026-12-17T05:45:00Z

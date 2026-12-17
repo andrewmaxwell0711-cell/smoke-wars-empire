@@ -15,3 +15,4 @@ Owner: ChatGPT assigns tasks. Claude updates only the **Status** column of its o
 | SW-V3-REVIEW-001 | 3.0.0 | Independent review of V3 branch | Grok | Open | 2026-12-17T05:40:00Z | Proposed by Claude |
 | SW-V3-REVIEW-002 | 3.0.0 | Creative/QA review of V3 branch | ChatGPT | Open | 2026-12-17T05:40:00Z | Proposed by Claude |
 | SW-V3-PLAY-001 | 3.0.0 | Decide Play Store listing owner, content rating answers and signing key | Andrew | Open | 2026-12-17T05:40:00Z | Needs owner decision |
+| SW-BASE44-AUDIT-001 | n/a | Read-only audit of Base44 edition | Claude | Partial (source blocked by credits; see R-002) | 2026-12-17T05:58:00Z | No changes made |

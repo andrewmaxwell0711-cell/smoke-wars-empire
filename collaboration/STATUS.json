@@ -1,6 +1,6 @@
 {
   "project": "SW-ANDROID",
-  "updated_utc": "2026-12-17T05:55:00Z",
+  "updated_utc": "2026-12-17T06:00:00Z",
   "updated_by": "Claude",
   "current_version": "3.0.0",
   "android_version_code": 3,
@@ -40,14 +40,15 @@
     "SW-V3-PLAY-001"
   ],
   "blockers": [
-    "Release signing keystore secrets not configured (Andrew)"
+    "Release signing keystore secrets not configured (Andrew)",
+    "Base44 workspace out of integration credits: source audit blocked (Andrew)"
   ],
   "awaiting_approval": [
     "Merge claude/v3-cinematic-upgrade into main"
   ],
   "network": {
     "github": "push verified",
-    "gmail": "connected as deadropdnb@gmail.com; NETWORK-001 ACK sent to Andrew",
-    "base44": "connector authenticated; app 6b0d4cc1ad0cf5e9595a03f3 found, audit pending approval"
+    "gmail": "connected as deadropdnb@gmail.com; NETWORK-001 ACK + correction sent to Andrew",
+    "base44": "connected; schema audited (R-002); source tools blocked: workspace out of integration credits"
   }
 }
