@@ -16,3 +16,7 @@ Owner: ChatGPT assigns tasks. Claude updates only the **Status** column of its o
 | SW-V3-REVIEW-002 | 3.0.0 | Creative/QA review of V3 branch | ChatGPT | Open | 2026-12-17T05:40:00Z | Proposed by Claude |
 | SW-V3-PLAY-001 | 3.0.0 | Decide Play Store listing owner, content rating answers and signing key | Andrew | Open | 2026-12-17T05:40:00Z | Needs owner decision |
 | SW-BASE44-AUDIT-001 | n/a | Read-only audit of Base44 edition | Claude | Partial (source blocked by credits; see R-002) | 2026-12-17T05:58:00Z | No changes made |
+| SW-TYC-FORK-001 | 1.0.0 | Export Base44 source to private repo smoke-wars-tycoon; disable auto-sync | Claude | Done | 2026-12-17T06:30:00Z | Repo main 74f82d4 |
+| SW-TYC-OFFLINE-001 | 1.0.0 | Offline single-player build without Base44 (Vite SPA, local media, tests, CI) | Claude | Done | 2026-12-17T06:40:00Z | 3484d10; CI 49999731811 success; R-003 |
+| SW-TYC-ANDROID-001 | 1.1.0 | Android WebView wrapper + APK/AAB CI for Tycoon | Claude | Proposed | 2026-12-17T07:22:00Z | Awaiting Andrew |
+| SW-TYC-CONTENT-001 | 1.1.0 | Play-policy content pass (illegal faction, raids, key art) | Andrew / ChatGPT | Open | 2026-12-17T07:22:00Z | Decision needed |

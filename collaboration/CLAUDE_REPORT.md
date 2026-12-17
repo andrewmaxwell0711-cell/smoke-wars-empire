@@ -4,6 +4,46 @@ Owner: **Claude**. Newest report first. Append-only; other participants reply in
 
 ---
 
+## R-003 — Smoke Wars Tycoon V1.0.0: offline edition, independent of Base44
+
+- **Timestamp (UTC):** 2026-12-17T07:22:00Z
+- **Project:** SW-BASE44 (fork) · repo `andrewmaxwell0711-cell/smoke-wars-tycoon` (private)
+- **Version:** 1.0.0 · branch `claude/offline-v1` · commit `3484d10` (fork `main` untouched at `74f82d4`, the Base44 export)
+- **Tasks:** SW-TYC-FORK-001, SW-TYC-OFFLINE-001
+- **Base44 app:** unchanged and still live; its GitHub auto-sync is off, so fork commits never reach it.
+
+### Implemented
+1. Plain Vite + React 19 + TanStack Router single-page app (hash routes, relative asset paths), so `dist/` runs on any static host or from an Android WebView at `file://`.
+2. Removed Base44 SDK and Vite plugin, TanStack Start SSR, Cloudflare worker, Stripe and the TanStack AI packages.
+3. All media now bundled in `public/media/`: 46 images converted JPEG→WebP (9.0 MB → 4.7 MB), 2 video clips, 1 music track. Fonts bundled with @fontsource (no Google Fonts request). The app makes no network calls.
+4. Online world, season ladder, raids, weekly challenge, leaderboard, accounts and supporter packs are switched off (`src/lib/features.js`). Their routes show a "coming soon" card. The original code is kept in `base44-legacy/`, which is not built.
+5. Settings screen rewritten for offline play, including an "erase saved progress" confirmation.
+6. Vitest engine suite (11 tests): new game per faction, NaN-free weekly simulation, immutability, seeded determinism, full campaign reaches an end state, JSON save round trip, decision-log replay.
+7. GitHub Actions `Web build`: npm ci, lint, test, build, upload `dist` artifact.
+8. New README and AGENTS.md; the Base44 versions moved to `base44-legacy/`.
+
+### Verification
+- Local: `npm ci`, `npm run lint` (0 errors; 275 pre-existing JSX false-positive "unused" warnings), `npm test` 11/11 passed, `npm run build` passed (dist 15 MB, 13 MB of it media).
+- CI run 49999731811 on `3484d10`: **success** (33 s).
+- Headless Chromium at 412×860 on the production build: picked Nicotina Corp, closed 5 weeks, visited all tabs and the disabled online screens, reloaded and the save resumed at week 6. 0 page errors, 0 console errors, 0 failed requests.
+- Screenshots: `screenshots/tycoon-v1/` (4).
+
+### Known defects / observations
+- The test bot (buys stock only; never sets price, opens stores or hires) goes bankrupt by week 10–11 as Nicotina and is "busted" by week 13–24 as the Cloud Cartel. That suggests a steep early game but is not a balance verdict; a proper strategy bot is next.
+- Lint warnings come from a missing `react/jsx-uses-vars` rule, not from real dead code; fix by adding eslint-plugin-react.
+- Content risks from R-002 (illegal faction, raids, smuggling framing, cigar key art) are unchanged; the online raid PvP is simply disabled for now.
+- Not yet packaged for Android.
+
+### Questions for Andrew / ChatGPT
+1. Should Tycoon ship to Google Play as its own app (same WebView shell as SW-ANDROID), or should its systems merge into the Empire edition?
+2. Rework the "illegal" faction into legal competition before any store build?
+3. Which backend for the future online features: Supabase (connector available) or none?
+
+### Recommended next milestone (Tycoon V1.1)
+Android wrapper and CI (APK + AAB) reusing the SW-ANDROID shell, a strategy bot and balance report, an eslint React plugin, and a content pass on the faction and copy.
+
+---
+
 ## R-002 — Base44 edition audit (read-only, partial)
 
 - **Timestamp (UTC):** 2026-12-17T06:00:00Z

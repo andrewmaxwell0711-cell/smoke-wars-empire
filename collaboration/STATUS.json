@@ -1,6 +1,6 @@
 {
   "project": "SW-ANDROID",
-  "updated_utc": "2026-12-17T06:00:00Z",
+  "updated_utc": "2026-12-17T07:22:00Z",
   "updated_by": "Claude",
   "current_version": "3.0.0",
   "android_version_code": 3,
@@ -37,18 +37,38 @@
     "SW-V3-ART-001",
     "SW-V3-REVIEW-001",
     "SW-V3-REVIEW-002",
-    "SW-V3-PLAY-001"
+    "SW-V3-PLAY-001",
+    "SW-TYC-ANDROID-001",
+    "SW-TYC-CONTENT-001"
   ],
   "blockers": [
-    "Release signing keystore secrets not configured (Andrew)",
-    "Base44 workspace out of integration credits: source audit blocked (Andrew)"
+    "Release signing keystore secrets not configured (Andrew)"
   ],
   "awaiting_approval": [
-    "Merge claude/v3-cinematic-upgrade into main"
+    "Merge claude/v3-cinematic-upgrade into main",
+    "Merge smoke-wars-tycoon claude/offline-v1 into its main"
   ],
   "network": {
     "github": "push verified",
     "gmail": "connected as deadropdnb@gmail.com; NETWORK-001 ACK + correction sent to Andrew",
-    "base44": "connected; schema audited (R-002); source tools blocked: workspace out of integration credits"
+    "base44": "connected; source exported to smoke-wars-tycoon via GitHub connect; auto-sync disabled"
+  },
+  "tycoon": {
+    "repo": "andrewmaxwell0711-cell/smoke-wars-tycoon",
+    "version": "1.0.0",
+    "branch": "claude/offline-v1",
+    "latest_code_commit": "3484d10",
+    "ci": {
+      "workflow": "Web build",
+      "last_verified_run": 49999731811,
+      "result": "success"
+    },
+    "tests": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0
+    },
+    "base44_sync": "disabled",
+    "status": "offline single-player build working; not yet packaged for Android"
   }
 }
