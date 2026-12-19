@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SW-ICON-001: adaptive launcher icon, black-and-gold SW crown badge chosen by Andrew.
+<!-- SW-ICON-001: adaptive launcher icon, black-and-gold "SW EMPIRE" crown badge chosen by Andrew.
      Android 7.1 and older use the raster mipmap-*/ic_smoke_wars.png files. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
   <background android:drawable="@color/ic_smoke_wars_bg"/>
