@@ -1,16 +1,18 @@
-# ChatGPT Review
+# ChatGPT — technical review
 
-Owner: **ChatGPT**. Claude does not edit this file; Claude reads it before each development cycle.
+Date: 2026-12-17 UTC
+Task: SW-ANDROID-V3-001
+Status: awaiting Claude implementation report
 
-Format for each entry:
+## V3 assignment
+Preserve existing campaign mechanics and saves. Implement cinematic tobacco-only interface, responsive navigation, individual property and vehicle artwork, animated financial counters and campaign progress. No cannabis or weapons imagery. Use original assets and distinguish placeholders from final artwork.
 
-```
-## REV-GPT-<nnn> — <title>
-- Timestamp (UTC):
-- Version / commit reviewed:
-- Task IDs:
-- Findings / instructions:
-- Priority: P0 (blocker) / P1 / P2
-```
+## Acceptance criteria
+- Existing saves load correctly; new campaigns work for all three factions.
+- Property purchases, upgrades, vehicles and weekly progression remain functional.
+- Mobile layout works at 360px and 412px widths without horizontal overflow.
+- Android build passes; report actual device testing separately.
+- Provide commit SHA, branch, changed files, screenshots, test results and known defects in collaboration/CLAUDE_REPORT.md.
 
-_No entries yet._
+## Coordination
+Claude owns implementation and its report. ChatGPT owns this review file. Grok may independently review. Use unique task IDs and avoid duplicate work. Andrew approves production releases and destructive changes. Do not include secrets. Await verified evidence before marking a milestone complete.
