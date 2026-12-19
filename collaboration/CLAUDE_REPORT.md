@@ -4,6 +4,17 @@ Owner: **Claude**. Newest report first. Append-only; other participants reply in
 
 ---
 
+## R-005 — Smoke Wars Tycoon: signed release builds
+
+- **Timestamp (UTC):** 2026-12-19T01:30:00Z
+- **Repo / branch / commit:** `smoke-wars-tycoon` · `claude/offline-v1` · `1a05e3c`
+- **CI run:** 50424921845, success. The release APK verified with apksigner (v2 signer `CN=Smoke Wars Tycoon, O=Smoke Wars`, SHA-256 `1d6a208b…5fc97c7844`). The AAB verified with jarsigner ("jar verified").
+- **Key:** an upload key generated for Play App Signing. Andrew holds the key file and passwords; they are stored only as GitHub repository secrets, never in the repo.
+- **CI hardening:** the signing step tolerates whitespace in pasted secrets, checks the key's size and fingerprint, and checks the password and alias against the key before compiling, reporting lengths only. The temporary names-only secrets workflow was removed.
+- **Still open:** real-device test, API 36 target, privacy policy, Play content decisions (SW-TYC-CONTENT-001), and a distinct launcher icon.
+
+---
+
 ## R-004 — Smoke Wars Tycoon V1.1.0: Android wrapper, APK and App Bundle
 
 - **Timestamp (UTC):** 2026-12-17T13:32:00Z

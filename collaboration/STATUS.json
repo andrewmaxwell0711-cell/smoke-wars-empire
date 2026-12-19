@@ -1,6 +1,6 @@
 {
   "project": "SW-ANDROID",
-  "updated_utc": "2026-12-17T13:32:00Z",
+  "updated_utc": "2026-12-19T01:30:00Z",
   "updated_by": "Claude",
   "current_version": "3.0.0",
   "android_version_code": 3,
@@ -57,21 +57,20 @@
     "repo": "andrewmaxwell0711-cell/smoke-wars-tycoon",
     "version": "1.1.0",
     "branch": "claude/offline-v1",
-    "latest_code_commit": "797232a",
+    "latest_code_commit": "1a05e3c",
     "ci": {
       "workflows": [
         "Web build",
         "Android build"
       ],
       "last_verified_runs": [
-        50063720968,
-        50063722554
+        50424921845
       ],
       "result": "success",
       "outputs": [
         "debug APK (installable)",
-        "release APK (unsigned)",
-        "release AAB (unsigned)"
+        "release APK (signed, upload key)",
+        "release AAB (signed, upload key)"
       ]
     },
     "tests": {
@@ -80,6 +79,11 @@
       "failed": 0
     },
     "base44_sync": "disabled",
-    "status": "offline web build + Android APK/AAB built in CI; not yet device-tested"
+    "status": "offline web build + Android APK/AAB built in CI; not yet device-tested",
+    "signing": {
+      "key": "upload key, RSA 4096, alias upload, valid to 2054",
+      "cert_sha256": "1D:6A:20:8B:AE:21:73:73:8F:A7:70:CC:04:E1:B3:12:51:48:B8:C1:08:8F:B1:A2:50:D5:25:5F:C9:7C:78:44",
+      "secrets": "SW_KEYSTORE_BASE64, SW_KEYSTORE_PASSWORD, SW_KEY_ALIAS, SW_KEY_PASSWORD (repository secrets, set by Andrew)"
+    }
   }
 }
