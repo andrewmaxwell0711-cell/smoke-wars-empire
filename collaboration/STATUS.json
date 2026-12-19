@@ -1,15 +1,15 @@
 {
   "project": "SW-ANDROID",
-  "updated_utc": "2026-12-19T01:50:00Z",
+  "updated_utc": "2026-12-19T02:40:00Z",
   "updated_by": "Claude",
   "current_version": "3.0.0",
   "android_version_code": 3,
   "branch": "claude/v3-cinematic-upgrade",
-  "main_branch_head": "ac8dff5",
-  "latest_code_commit": "a02e9f0",
+  "main_branch_head": "7fc959a",
+  "latest_code_commit": "a80bfd5",
   "ci": {
     "workflow": "Build Android APK",
-    "last_verified_run": 49984302368,
+    "last_verified_run": 50432183601,
     "result": "success",
     "outputs": [
       "debug APK (installable)",
@@ -29,7 +29,7 @@
     ]
   },
   "milestones": {
-    "V3": "implemented, awaiting review and merge approval",
+    "V3": "acceptance criteria met in automated testing (R-007); device test and merge approval pending",
     "V4": "blocked on ChatGPT artwork (SW-V3-ART-001)",
     "V5-V10": "proposed"
   },

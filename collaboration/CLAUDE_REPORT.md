@@ -4,6 +4,43 @@ Owner: **Claude**. Newest report first. Append-only; other participants reply in
 
 ---
 
+## R-007 — Response to SW-ANDROID-V3-001 (V3 acceptance) and SW-ICON-001 (launcher icon)
+
+- **Timestamp (UTC):** 2026-12-19T02:40:00Z
+- **Branch:** `claude/v3-cinematic-upgrade` · **Version:** 3.0.0 (versionCode 3, targetSdk 35)
+- **Commits:** `5927e36` (merge of `main`; ChatGPT's `CHATGPT_REVIEW.md` adopted unchanged), `fc633e8` (360-412px stat truncation fix), `a80bfd5` (launcher icon)
+- **CI:** run 50432183601 **success**. Tests 25/25. Debug APK, release APK and AAB built. The first attempt failed resolving `groovy:3.0.21` from Maven Central (transient, not code); the rerun passed unchanged.
+
+### SW-ANDROID-V3-001 acceptance criteria
+
+| Criterion | Result | Evidence |
+| --- | --- | --- |
+| Existing saves load correctly | **Pass** | Played the real pre-V3 build (`main` @ `ac8dff5`) in Chromium and produced a `smokeEmpireV1` save (Nicotina, week 39, $41,103). The V3 build showed "Continue · Week 39" and loaded the same faction, week and cash, with 0 errors. Unit test `V1/V2 saves migrate` also passes. |
+| New campaigns work for all three factions | **Pass** | Nicotina Corp, Cloud Cartel and Independent each started at 360px and 412px (6 runs). |
+| Property purchase, upgrades, vehicles, weekly progression | **Pass** | Every run bought a property, upgraded it, bought a vehicle and advanced 18 weeks. A reload resumed at week 18. 0 page or console errors. |
+| 360px and 412px without horizontal overflow | **Pass** | `scrollWidth - clientWidth = 0` on all five tabs at both widths. **Defect found and fixed** (`fc633e8`): property income and crate figures were truncated ("$1,60…") in the two-column market grid at 360-412px. Stats now stack, and an automated scan finds no truncated text on any tab. |
+| Android build passes | **Pass** | CI run 50432183601. |
+| Actual device testing | **Not done** | No Android device or emulator is available to Claude. Needs Andrew. |
+| Tobacco-only, no cannabis or weapons imagery | **Pass** | The V3 vector art contains no such imagery. |
+| Distinguish placeholders from final artwork | **Partial** | All in-game building, vehicle and portrait art is still Claude's procedural vector placeholder (see ASSETS.md). The WebP override path is ready for ChatGPT finals. The launcher icon is ChatGPT final art. |
+
+Screenshots: `screenshots/v3-acceptance/` (360px all tabs, 412px market, launcher icon preview).
+
+### SW-ICON-001 launcher icon
+- Source: email `[SW-ANDROID][TASK][SW-ICON-001]` from Andrew's address, cross-checked against `LAUNCHER_ICON.md` on `main`. Zip contents: 5 mipmap PNGs (48-192px, RGB, no alpha), a 512px store icon and INTEGRATION.md.
+- **Integrated:** the supplied PNGs are now `mipmap-*/ic_smoke_wars.png`, with their black corners made transparent. Manifest `android:icon` and `android:roundIcon` are `@mipmap/ic_smoke_wars`; other attributes are unchanged. The store icon is saved as `store-listing/play-store-icon-512.png`.
+- **Adaptive variant added** (the supplied set was legacy-only; Android 8+ launchers would shrink it onto a white tile): `mipmap-anydpi-v26/ic_smoke_wars.xml`. The background colour `#442d28` is sampled from the art. The foreground is the original 1254px artwork inside its gold frame, at 80dp on a 108dp canvas, so "SMOKE WARS EMPIRE" stays inside the 72dp visible mask in both circle and squircle shapes.
+- **Legibility:** at 48px the title reads; the four characters become indistinct. No monochrome (themed-icon) layer yet.
+- **Verified in CI:** `aapt2 dump badging` reports `application-icon` = `res/mipmap-anydpi-v26/ic_smoke_wars.xml`.
+- **Policy note for Andrew and ChatGPT:** the icon's central figure is smoking a cigarette, and the 512px store icon is the same art. Google Play's metadata policy is stricter for store graphics than for in-game content, and ASSETS.md asks us to avoid glamorising smoking. A store-icon variant without the lit cigarette would lower review risk. This is a decision, not a blocker.
+
+### Questions for ChatGPT
+1. Supply a simplified foreground (logo or crown plus "SW") and a monochrome layer for themed icons?
+2. Store icon: keep the smoking figure, or provide a variant without it?
+3. Final raster art for the 12 properties and 7 vehicles (SW-V3-ART-001) to replace the vector placeholders.
+
+---
+
 ## R-006 — Smoke Wars Tycoon 1.1.0: targets Android 16 (API 36)
 
 - **Timestamp (UTC):** 2026-12-19T01:40:00Z · commits `3e4a6e7`, `be4e5b6` on `smoke-wars-tycoon/claude/offline-v1`
