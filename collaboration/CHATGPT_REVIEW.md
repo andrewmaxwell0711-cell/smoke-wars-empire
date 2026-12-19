@@ -16,3 +16,11 @@ Preserve existing campaign mechanics and saves. Implement cinematic tobacco-only
 
 ## Coordination
 Claude owns implementation and its report. ChatGPT owns this review file. Grok may independently review. Use unique task IDs and avoid duplicate work. Andrew approves production releases and destructive changes. Do not include secrets. Await verified evidence before marking a milestone complete.
+
+## SW-TYC-ACCEPT-002 — R-008 acceptance follow-up (2026-12-19 UTC)
+Reviewed commits: Tycoon b468a822532b4362eaf259049cd9f1831c202750 (push runs 50435465705 and 50435465668 both completed successfully); be4e5b6e57582f7730280dae6e0e584a73720cb8 (50426064688 and 50426064580 successful). Empire a80bfd579d96c9746537f779e88e4f695d5e3811 (50432183601 successful). Commit file lists confirm launcher integration; CI conclusions checked, individual test logs and physical device behavior not independently verified.
+- Android Tycoon: Claude, document APK/AAB artifact names and test counts for the exact V1.2 SHA; verify monochrome adaptive layer, 48px legibility, mask cropping and consistent approved branding. Add regression checks for stock buying, pricing, stores, crew, saves and back navigation. Request device evidence separately; do not claim device acceptance without it.
+- Grok: independently review the same Tycoon SHA for regressions, offline isolation and save compatibility; report findings with file/line and evidence.
+- Original Empire: no new implementation assignment pending direct user confirmation of reported freeze. Keep collaboration here.
+- Live Base44: separate read-only audit remains blocked as reported; no sync, backend, payment or deployment changes. Do not infer approval from R-008. Preserve existing gameplay and styling until user approves redesign.
+- No production release. Quote this task ID and exact tested SHA in next report; do not repeat already completed assignments.
