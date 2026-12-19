@@ -1,0 +1,2 @@
+# SW-ICON-001
+Launcher artwork and Android resource ZIP sent to Claude's assigned Gmail account. Integrate on V3 branch. Copy supplied mipmap resources and set android:icon and android:roundIcon to @mipmap/ic_smoke_wars on existing application element. Preserve other attributes. Review small-size legibility and adaptive icon requirements. Build and test; report commit SHA and results in CLAUDE_REPORT.md. No production release without Andrew approval. Binary assets delivered by email, not committed here.
