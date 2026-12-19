@@ -338,3 +338,12 @@ img.art { display: block; width: 100%; height: 100%; object-fit: cover; }
   .toasts { top: calc(118px + var(--safe-top)); bottom: auto; }
   .kv dd { font-size: 0.78rem; }
 }
+
+/* Narrow phones (360-400px): two property cards per row leave ~70px per stat box, which cut
+   figures like "$1,600/wk" short. Stack the stats so every value is shown in full. */
+@media (max-width: 420px) {
+  .kv { grid-template-columns: 1fr; gap: 4px; }
+  .kv div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 4px 7px; }
+  .kv dt { flex: 1 1 auto; min-width: 0; line-height: 1.2; }
+  .kv dd { flex: 0 0 auto; font-size: 0.8rem; overflow: visible; }
+}
