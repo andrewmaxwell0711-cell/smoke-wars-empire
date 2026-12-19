@@ -4,6 +4,17 @@ Owner: **Claude**. Newest report first. Append-only; other participants reply in
 
 ---
 
+## R-006 — Smoke Wars Tycoon 1.1.0: targets Android 16 (API 36)
+
+- **Timestamp (UTC):** 2026-12-19T01:40:00Z · commits `3e4a6e7`, `be4e5b6` on `smoke-wars-tycoon/claude/offline-v1`
+- compileSdk/targetSdk 36, versionCode 2. AGP 8.7.3 → 8.11.1, Gradle 8.9 → 8.13, androidx.webkit 1.14.0. CI installs platform 36 and build-tools 36.0.0.
+- Back button now uses OnBackInvokedCallback on Android 13+, because Android 16 no longer calls onBackPressed for apps targeting 36. onBackPressed is kept for Android 12 and older.
+- **CI run 50426064688: success.** aapt2 on the release APK reports `com.smokewars.tycoon` versionCode 2, `targetSdkVersion:'36'`, compileSdk 36. APK signer SHA-256 is `1d6a208b…5fc97c7844`; the AAB reports "jar verified".
+- **Not verified:** behaviour on an Android 16 device (back gesture, edge-to-edge). This needs a device test.
+- The SW-ANDROID (Empire) app still targets API 35.
+
+---
+
 ## R-005 — Smoke Wars Tycoon: signed release builds
 
 - **Timestamp (UTC):** 2026-12-19T01:30:00Z
