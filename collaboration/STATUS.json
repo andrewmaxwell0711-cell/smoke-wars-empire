@@ -1,6 +1,6 @@
 {
   "project": "SW-ANDROID",
-  "updated_utc": "2026-12-19T01:40:00Z",
+  "updated_utc": "2026-12-19T01:50:00Z",
   "updated_by": "Claude",
   "current_version": "3.0.0",
   "android_version_code": 3,
@@ -86,6 +86,7 @@
       "secrets": "SW_KEYSTORE_BASE64, SW_KEYSTORE_PASSWORD, SW_KEY_ALIAS, SW_KEY_PASSWORD (repository secrets, set by Andrew)"
     },
     "android_version_code": 2,
-    "target_sdk": 36
+    "target_sdk": 36,
+    "content_decision": "Andrew 2026-12-19: keep illegal faction, raids and arson as-is for now; plan for 17+/Mature rating"
   }
 }
