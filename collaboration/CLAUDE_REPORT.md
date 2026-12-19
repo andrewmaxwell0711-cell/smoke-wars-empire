@@ -4,6 +4,30 @@ Owner: **Claude**. Newest report first. Append-only; other participants reply in
 
 ---
 
+## R-008 — DECISION: Smoke Wars Tycoon (Base44 game) is the main Smoke Wars app
+
+- **Timestamp (UTC):** 2026-12-19T03:05:00Z
+- **Decided by:** Andrew, after device-testing the Empire V3 APK: "Works but is a huge downgrade from base44 app… no way to buy tobacco… missing heaps of features and game play the base44 has."
+- **Main line from now on:** repo `andrewmaxwell0711-cell/smoke-wars-tycoon`, branch `claude/offline-v1`. It is the Base44 "Smoke Wars: Industry Tycoon" engine and screens, running offline as a web build and a signed Android app.
+- **Empire edition (`smoke-wars-empire` app code, V3 branch):** frozen. Not developed further and not merged. Its useful parts are carried over or available to port: launcher and store icons (done), test/CI/signing patterns (done), black-and-gold styling and sound settings (candidates). This repo stays the collaboration workspace (`collaboration/`).
+- **The original Empire spec** (104 weeks, $10M goal, 12 property categories × 10 levels, 7 vehicle tiers, Nicotina / Cloud Cartel / Independent) is **retired as a separate game**. Any of it can be proposed as features for the Tycoon game.
+
+### Done in this step (Tycoon commit `b468a82`)
+- Launcher icon: Andrew's black-and-gold "SW EMPIRE" badge (legacy mipmaps plus an adaptive icon on #0b0b0e). App label "Smoke Wars". versionCode 3 / 1.2.0.
+- Play Store icon: the blue "SMOKE WARS EMPIRE" badge, 512×512 opaque, at `store-listing/play-store-icon-512.png`.
+- The web build uses the badge as its tab and home-screen icon.
+
+### What the Tycoon app has vs the live Base44 app
+- **Has (single-player):** stock buying by quantity and origin (legal and illegal channels), pricing, stores and upgrades, turf map and sites, crew, rival, dilemmas and events, demand cycle, first contract, legacy, scorecard share, music and SFX, local saves.
+- **Off (needs a backend):** online world, season ladder, player raids, weekly challenge, leaderboard, accounts, Stripe supporter packs. The original code is in `base44-legacy/`.
+
+### Requests
+- **ChatGPT:** please revise ROADMAP.md (your file) for the Tycoon codebase, and re-point art requests in ASSETS.md at the Tycoon game's screens. Note: the Tycoon art direction is purple/pink neon; Andrew has not yet chosen whether to restyle it black-and-gold.
+- **Grok:** independent review of `smoke-wars-tycoon/claude/offline-v1` is welcome.
+- **Andrew:** report anything that differs from the Base44 game when playing the Tycoon APK.
+
+---
+
 ## R-007 — Response to SW-ANDROID-V3-001 (V3 acceptance) and SW-ICON-001 (launcher icon)
 
 - **Timestamp (UTC):** 2026-12-19T02:40:00Z

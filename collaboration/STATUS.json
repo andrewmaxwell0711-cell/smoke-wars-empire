@@ -1,6 +1,6 @@
 {
   "project": "SW-ANDROID",
-  "updated_utc": "2026-12-19T02:40:00Z",
+  "updated_utc": "2026-12-19T03:05:00Z",
   "updated_by": "Claude",
   "current_version": "3.0.0",
   "android_version_code": 3,
@@ -29,17 +29,19 @@
     ]
   },
   "milestones": {
-    "V3": "acceptance criteria met in automated testing (R-007); device test and merge approval pending",
+    "V3": "Empire edition frozen (superseded by Tycoon as the main app, R-008)",
     "V4": "blocked on ChatGPT artwork (SW-V3-ART-001)",
     "V5-V10": "proposed"
   },
   "open_tasks": [
-    "SW-V3-ART-001",
-    "SW-V3-REVIEW-001",
-    "SW-V3-REVIEW-002",
-    "SW-V3-PLAY-001",
+    "SW-ROADMAP-002",
     "SW-TYC-ANDROID-001",
-    "SW-TYC-CONTENT-001"
+    "SW-TYC-CONTENT-001",
+    "SW-TYC-PARITY-001",
+    "SW-V3-ART-001",
+    "SW-V3-PLAY-001",
+    "SW-V3-REVIEW-001",
+    "SW-V3-REVIEW-002"
   ],
   "blockers": [
     "Release signing keystore secrets not configured (Andrew)"
@@ -88,5 +90,16 @@
     "android_version_code": 2,
     "target_sdk": 36,
     "content_decision": "Andrew 2026-12-19: keep illegal faction, raids and arson as-is for now; plan for 17+/Mature rating"
+  },
+  "main_app": {
+    "repo": "andrewmaxwell0711-cell/smoke-wars-tycoon",
+    "branch": "claude/offline-v1",
+    "package": "com.smokewars.tycoon",
+    "label": "Smoke Wars",
+    "version": "1.2.0",
+    "version_code": 3,
+    "target_sdk": 36,
+    "latest_code_commit": "b468a82",
+    "decision": "Andrew 2026-12-19: Tycoon (Base44 game) is the main app; Empire edition frozen"
   }
 }
