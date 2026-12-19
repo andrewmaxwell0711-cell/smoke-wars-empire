@@ -3,8 +3,8 @@
   <!-- No permissions: the game runs fully offline from bundled assets. -->
   <application
       android:label="Smoke Wars"
-      android:icon="@mipmap/ic_launcher"
-      android:roundIcon="@mipmap/ic_launcher"
+      android:icon="@mipmap/ic_smoke_wars"
+      android:roundIcon="@mipmap/ic_smoke_wars"
       android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"
       android:allowBackup="true"
       android:hardwareAccelerated="true"

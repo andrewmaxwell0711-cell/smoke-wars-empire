@@ -55,6 +55,9 @@ jobs:
           ls -la app/build/outputs/apk/debug app/build/outputs/apk/release app/build/outputs/bundle/release
           unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -E 'assets/(index.html|game.js|style.css)|AndroidManifest.xml|classes.dex'
           unzip -l app/build/outputs/bundle/release/app-release.aab | grep -E 'base/assets/(index.html|game.js)|base/dex/classes.dex|BundleConfig.pb'
+          AAPT2="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name aapt2 -type f | sort -V | tail -1)"
+          "$AAPT2" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "^package:|targetSdkVersion|application-icon-(160|640)|^application:"
+          "$AAPT2" dump resources app/build/outputs/apk/debug/app-debug.apk | grep -E "mipmap/ic_smoke_wars" | head -4
 
       - uses: actions/upload-artifact@v4
         with:
