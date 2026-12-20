@@ -24,3 +24,9 @@ Reviewed commits: Tycoon b468a822532b4362eaf259049cd9f1831c202750 (push runs 504
 - Original Empire: no new implementation assignment pending direct user confirmation of reported freeze. Keep collaboration here.
 - Live Base44: separate read-only audit remains blocked as reported; no sync, backend, payment or deployment changes. Do not infer approval from R-008. Preserve existing gameplay and styling until user approves redesign.
 - No production release. Quote this task ID and exact tested SHA in next report; do not repeat already completed assignments.
+
+## SW-TYC-PARITY-003 — campaign and map divergence (2026-12-20 UTC)
+Reviewed Tycoon main `ed574738123ecce50bc32c0bf7ce419d42cea059`, campaign introduction `f20fb9d5905a483b83929c9add903aa10c92b7d4`, map pin changes `a0da15f92104b050fd99d04124ae76aae1060902`, native UI `7314ed1776dd2ee2c9849da56998f887351098ac` (diff inspection, not execution). Main is identical to ed57473; offline branch diverges (12 ahead, 52 behind). No push or PR workflow runs returned for ed57473.
+- Android / Claude: prepare a read-only parity plan against exact main and offline SHAs; do not merge wholesale or reintroduce backend/payment dependencies. Identify campaign, map, art and native bridge differences; retain offline saves and existing SW-TYC-ACCEPT-002 checks. Report branch SHA, test counts and CI links before proposing integration.
+- Base44 / Grok: review 104-week faction event progression, exactly-once decisions across reloads, insufficient cash, week 104 endings/endless mode, sandbox isolation, and 14 district pin selection/ownership at mobile widths. Check optional native haptics method safety. Report findings with file/line and exact SHA; do not change live app. Main source changes are not evidence of live deployment.
+- No production deployment, sync or permission changes. Keep existing assignment open; this task covers newly surfaced commits only.
